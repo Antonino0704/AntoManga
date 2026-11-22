@@ -1,4 +1,5 @@
 from django.shortcuts import redirect
+from django.db import transaction
 from django_registration.backends.one_step.views import RegistrationView
 from django.utils.timezone import localdate
 
@@ -19,10 +20,14 @@ class InviteView(RegistrationView):
         return super().dispatch(*args, **kwargs)
 
     def register(self, form):
-        new_user = super().register(form)
-        self.tokenObj.expire = True
-        self.tokenObj.new_user = new_user
-        self.tokenObj.date_of_use = localdate()
-        self.tokenObj.save()
+        with transaction.atomic():
+            updated = InviteToken.objects.filter(
+                pk=self.tokenObj.pk, expire=False
+            ).update(expire=True, date_of_use=localdate())
+            if not updated:
+                raise InviteToken.DoesNotExist()
+
+            new_user = super().register(form)
+            InviteToken.objects.filter(pk=self.tokenObj.pk).update(new_user=new_user)
 
         return new_user
