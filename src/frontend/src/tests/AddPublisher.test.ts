@@ -124,7 +124,7 @@ describe('Add publisher tests', () => {
 		// wait async requests
 		await flushPromises();
 
-		//fill fields
+		// fill fields
 		wrapper.find('#floatingInputGrid').setValue('test title');
 		wrapper.find('#floatingTextarea').setValue('test description');
 

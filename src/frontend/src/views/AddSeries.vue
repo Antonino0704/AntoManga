@@ -189,12 +189,19 @@ export default {
 				console.log(err);
 			}
 
-			this.series.typology = parseInt(
-				document.querySelector<HTMLOptionElement>('#typeSelect > option')!.value
-			);
-			document.querySelector<HTMLOptionElement>('#typeSelect > option')!.selected = true;
-			document.querySelector<HTMLSelectElement>('#typeSelect')!.className =
-				'form-select form-select-sm w-auto d-inline-block';
+			const typeSelect = document.querySelector<HTMLOptionElement>('#typeSelect');
+			const typeSelectOpt = document.querySelector<HTMLOptionElement>('#typeSelect > option');
+
+			if (typeSelectOpt !== undefined) {
+				this.series.typology = parseInt(typeSelectOpt?.value ?? '');
+				if (typeSelectOpt?.selected != null) {
+					typeSelectOpt.selected = true;
+				}
+				if (typeSelect?.classList != null) {
+					typeSelect.classList.remove('placeholder');
+					typeSelect.classList.add('w-auto', 'd-inline-block');
+				}
+			}
 		},
 		async getPublishers() {
 			try {
@@ -211,12 +218,21 @@ export default {
 				console.log(err);
 			}
 
-			this.series.publisher = document.querySelector<HTMLOptionElement>(
+			const publisherSelect = document.querySelector<HTMLOptionElement>('#publisherSelect');
+			const publisherSelectOpt = document.querySelector<HTMLOptionElement>(
 				'#publisherSelect > option'
-			)!.value;
-			document.querySelector<HTMLOptionElement>('#publisherSelect > option')!.selected = true;
-			document.querySelector<HTMLSelectElement>('#publisherSelect')!.className =
-				'form-select form-select-sm w-auto d-inline-block';
+			);
+
+			if (publisherSelectOpt !== undefined) {
+				this.series.publisher = publisherSelectOpt?.value ?? '';
+				if (publisherSelectOpt?.selected != null) {
+					publisherSelectOpt.selected = true;
+				}
+				if (publisherSelect?.classList != null) {
+					publisherSelect.classList.remove('placeholder');
+					publisherSelect.classList.add('w-auto', 'd-inline-block');
+				}
+			}
 		},
 		async addImage(event: Event) {
 			//doesn't add the image to the server
@@ -300,7 +316,7 @@ export default {
 	async created() {
 		await this.getTypes();
 		await this.getPublishers();
-		(this.$refs.spinner as InstanceType<typeof spinnerLoading>).finishLoading();
+		(this.$refs.spinner as InstanceType<typeof spinnerLoading>)?.finishLoading();
 	}
 };
 </script>

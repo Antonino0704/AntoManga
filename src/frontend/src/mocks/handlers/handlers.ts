@@ -1,6 +1,11 @@
 import { http, HttpResponse } from 'msw';
 import { endpoints } from '../../utils/endpoints';
-import { createSeriesFixture, createRequestObject } from '../../tests/fixtures/data';
+import {
+	createSeriesFixture,
+	createRequestObject,
+	createTypeFixture,
+	createPublisherFixture
+} from '../../tests/fixtures/data';
 
 const seriesFixture = createSeriesFixture();
 const seriesDataFixture = createRequestObject({
@@ -36,5 +41,11 @@ export const restHandlers = [
 		if (url.get('page')) {
 			return HttpResponse.json(seriesDataFixture);
 		}
+	}),
+	http.get(`${baseEndpoint}${endpoints.types}`, () => {
+		return HttpResponse.json([createTypeFixture()]);
+	}),
+	http.get(`${baseEndpoint}${endpoints.publishers}`, () => {
+		return HttpResponse.json([createPublisherFixture()]);
 	})
 ];
