@@ -6,7 +6,7 @@ import { useUserStore } from '@/stores/userStore';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
 import { moreData, moreDataImage } from '@/utils/getSeries';
-import { createRequestObject, createSeriesCompleteFixture } from './fixtures/data';
+import { createRequestObject, createSeriesCompleteFixture } from './factories';
 import HomeView from '@/views/Home.vue';
 import Navbar from '../components/Navbar.vue';
 

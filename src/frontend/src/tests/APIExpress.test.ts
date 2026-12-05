@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 import { apiExpress } from '../utils/APIExpress';
 import { endpoints } from '../utils/endpoints';
-import { createSeriesFixture } from '../tests/fixtures/data';
+import { createSeriesFixture } from './factories';
 import type { Series } from '../@types/interfaces';
 
 vi.mock('../utils/csrf_token', () => ({

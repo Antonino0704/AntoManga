@@ -5,7 +5,7 @@ import vue from "@vitejs/plugin-vue";
 export default defineConfig({
   plugins: [vue()],
   test: {
-    setupFiles: ['./src/tests/vitest.setup.ts'],
+    setupFiles: ['./src/tests/setup/vitest.setup.ts'],
     environment: 'jsdom'
   },
    resolve: {

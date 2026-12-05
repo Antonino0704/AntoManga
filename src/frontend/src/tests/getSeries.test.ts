@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 import { moreData, moreDataImage } from '../utils/getSeries';
-import { createRequestObject } from '../tests/fixtures/data';
+import { createRequestObject } from './factories';
 import { endpoints } from '@/utils/endpoints';
 
 vi.mock('../utils/csrf_token', () => ({

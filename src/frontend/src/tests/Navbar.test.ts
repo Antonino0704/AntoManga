@@ -6,7 +6,7 @@ import { useUserStore } from '@/stores/userStore';
 import Navbar from '@/components/Navbar.vue';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createPublisherFixture, createTypeFixture } from './fixtures/data';
+import { createPublisherFixture, createTypeFixture } from './factories';
 
 const pinia = createPinia();
 const store = useUserStore(pinia);

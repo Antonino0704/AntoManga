@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createPublisherFixture, createSeriesFixture, createTypeFixture } from './fixtures/data';
+import { createPublisherFixture, createSeriesFixture, createTypeFixture } from './factories';
 import AddSeries from '@/views/AddSeries.vue';
 
 afterEach(() => {

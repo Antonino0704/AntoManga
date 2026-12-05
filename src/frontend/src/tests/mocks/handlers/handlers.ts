@@ -1,11 +1,11 @@
 import { http, HttpResponse } from 'msw';
-import { endpoints } from '../../utils/endpoints';
+import { endpoints } from '@/utils/endpoints';
 import {
 	createSeriesFixture,
 	createRequestObject,
 	createTypeFixture,
 	createPublisherFixture
-} from '../../tests/fixtures/data';
+} from '@/tests/factories';
 
 const seriesFixture = createSeriesFixture();
 const seriesDataFixture = createRequestObject({

@@ -4,7 +4,7 @@ import { createPinia } from 'pinia';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createTypeFixture } from './fixtures/data';
+import { createTypeFixture } from './factories';
 import Stats from '@/views/Stats.vue';
 
 const pinia = createPinia();

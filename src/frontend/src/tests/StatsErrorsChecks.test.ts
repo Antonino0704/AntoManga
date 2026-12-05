@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { checkDataStats, showErrors } from '@/utils/StatsErrorsChecks';
-import { createSeriesFixture } from './fixtures/data';
+import { createSeriesFixture } from './factories';
 import { i18n } from '@/i18n/i18n';
 
 const t = i18n.global.t;

@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createLabel } from './fixtures/data';
+import { createLabel } from './factories';
 import Ticket from '@/views/Ticket.vue';
 
 const t = i18n.global.t;
