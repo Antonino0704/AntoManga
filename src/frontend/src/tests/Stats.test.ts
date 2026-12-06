@@ -4,7 +4,7 @@ import { createPinia } from 'pinia';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createTypeFixture } from './factories';
+import { createType } from './factories';
 import Stats from '@/views/Stats.vue';
 
 const pinia = createPinia();
@@ -44,7 +44,7 @@ describe('Stats', () => {
 	test('tests Stats', async () => {
 		// mocks
 		const spy = vi.spyOn(apiExpress, 'get');
-		const type = createTypeFixture();
+		const type = createType();
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.seriesLength)) {
 				return {

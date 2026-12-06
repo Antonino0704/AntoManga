@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createPublisherFixture, createSeriesFixture, createTypeFixture } from './factories';
+import { createPublisher, createSeries, createType } from './factories';
 import AddSeries from '@/views/AddSeries.vue';
 
 afterEach(() => {
@@ -123,7 +123,7 @@ describe('Add series tests', () => {
 
 		spyPost.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.series)) {
-				return createSeriesFixture();
+				return createSeries();
 			}
 			throw new Error('this url is not allowed');
 		});
@@ -245,7 +245,7 @@ describe('Add series tests', () => {
 
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.types)) {
-				return createTypeFixture();
+				return createType();
 			}
 			if (url.startsWith(endpoints.publishers)) {
 				return [];
@@ -273,7 +273,7 @@ describe('Add series tests', () => {
 				return [];
 			}
 			if (url.startsWith(endpoints.publishers)) {
-				return createPublisherFixture();
+				return createPublisher();
 			}
 			throw new Error('this url is not allowed');
 		});

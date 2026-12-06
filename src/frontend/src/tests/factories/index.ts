@@ -7,7 +7,7 @@ import type {
 	Label
 } from '@/@types/interfaces';
 
-export function createSeriesFixture(override: Partial<Series> = {}): Series {
+export function createSeries(override: Partial<Series> = {}): Series {
 	return {
 		id: 1,
 		slug: 'test-slug',
@@ -24,7 +24,7 @@ export function createSeriesFixture(override: Partial<Series> = {}): Series {
 	};
 }
 
-export function createSeriesCompleteFixture(
+export function createSeriesComplete(
 	override: Partial<SeriesViewsetInstance> = {}
 ): SeriesViewsetInstance {
 	return {
@@ -49,7 +49,7 @@ export function createSeriesCompleteFixture(
 
 export function createRequestObject(override: Partial<RequestObject> = {}): RequestObject {
 	return {
-		results: [createSeriesFixture({ slug: 'test-get-series' })],
+		results: [createSeries({ slug: 'test-get-series' })],
 		count: 0,
 		next: null,
 		previous: null,
@@ -57,7 +57,7 @@ export function createRequestObject(override: Partial<RequestObject> = {}): Requ
 	};
 }
 
-export function createTypeFixture(override: Partial<Type> = {}): Type {
+export function createType(override: Partial<Type> = {}): Type {
 	return {
 		id: 0,
 		name: 'type-test',
@@ -65,7 +65,7 @@ export function createTypeFixture(override: Partial<Type> = {}): Type {
 	};
 }
 
-export function createPublisherFixture(override: Partial<Publisher> = {}): Publisher {
+export function createPublisher(override: Partial<Publisher> = {}): Publisher {
 	return {
 		id: 0,
 		name: 'test pub',

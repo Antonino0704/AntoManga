@@ -5,7 +5,7 @@ import { i18n } from '@/i18n/i18n';
 import { useUserStore } from '@/stores/userStore';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createTypeFixture } from './factories';
+import { createType } from './factories';
 import Types from '@/views/Types.vue';
 
 const pinia = createPinia();
@@ -56,7 +56,7 @@ describe('Types', () => {
 		const spy = vi.spyOn(apiExpress, 'get');
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.types)) {
-				return [createTypeFixture()];
+				return [createType()];
 			}
 			throw new Error('this url is not allowed');
 		});
@@ -80,7 +80,7 @@ describe('Types', () => {
 		const spy = vi.spyOn(apiExpress, 'get');
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.types)) {
-				return [createTypeFixture()];
+				return [createType()];
 			}
 			throw new Error('this url is not allowed');
 		});
@@ -109,7 +109,7 @@ describe('Types', () => {
 		// mocks
 		const spyGet = vi.spyOn(apiExpress, 'get');
 		const spyPut = vi.spyOn(apiExpress, 'put');
-		const type = createTypeFixture();
+		const type = createType();
 		spyGet.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.types)) {
 				return [type];
@@ -143,7 +143,7 @@ describe('Types', () => {
 		// mocks
 		const spyGet = vi.spyOn(apiExpress, 'get');
 		const spyDelete = vi.spyOn(apiExpress, 'delete');
-		const type = createTypeFixture();
+		const type = createType();
 		spyGet.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.types)) {
 				return [type];

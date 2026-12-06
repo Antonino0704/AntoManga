@@ -4,7 +4,7 @@ import { createPinia } from 'pinia';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createPublisherFixture, createRequestObject } from './factories';
+import { createPublisher, createRequestObject } from './factories';
 import PublishersRank from '@/views/PublishersRank.vue';
 
 const pinia = createPinia();
@@ -44,7 +44,7 @@ describe('Publishers rank', () => {
 	test('tests if all is showed', async () => {
 		// mocks
 		const spy = vi.spyOn(apiExpress, 'get');
-		const pub = createPublisherFixture();
+		const pub = createPublisher();
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.publishers)) {
 				return [pub];

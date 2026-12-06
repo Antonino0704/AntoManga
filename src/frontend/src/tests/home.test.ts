@@ -6,7 +6,7 @@ import { useUserStore } from '@/stores/userStore';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
 import { moreData, moreDataImage } from '@/utils/getSeries';
-import { createRequestObject, createSeriesCompleteFixture } from './factories';
+import { createRequestObject, createSeriesComplete } from './factories';
 import HomeView from '@/views/Home.vue';
 import Navbar from '../components/Navbar.vue';
 
@@ -67,7 +67,7 @@ describe('HomePage', () => {
 		// mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		const seriesCompleteFixtureRequestObject = createRequestObject({
-			results: [createSeriesCompleteFixture()]
+			results: [createSeriesComplete()]
 		});
 
 		spy.mockImplementation(async (url: string) => {
@@ -99,7 +99,7 @@ describe('HomePage', () => {
 		// mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		const seriesCompleteFixtureRequestObject = createRequestObject({
-			results: [createSeriesCompleteFixture()]
+			results: [createSeriesComplete()]
 		});
 
 		store.profile.user = {
@@ -137,20 +137,20 @@ describe('HomePage', () => {
 		// mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		const seriesCompleteFixtureRequestObject = createRequestObject({
-			results: [createSeriesCompleteFixture()]
+			results: [createSeriesComplete()]
 		});
 
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.series)) {
 				const series = createRequestObject({
-					results: [createSeriesCompleteFixture()]
+					results: [createSeriesComplete()]
 				});
 				series.next = 'moreUrl';
 				return series;
 			}
 			if (url.startsWith(endpoints.imgSeries)) {
 				const series = createRequestObject({
-					results: [createSeriesCompleteFixture()]
+					results: [createSeriesComplete()]
 				});
 				series.next = 'moreUrlImage';
 				return series;
@@ -159,7 +159,7 @@ describe('HomePage', () => {
 		});
 
 		const series2Fixture = createRequestObject({
-			results: [createSeriesCompleteFixture()]
+			results: [createSeriesComplete()]
 		});
 		series2Fixture.results[0].name = 'series2';
 		series2Fixture.results[0].id = 2;
@@ -211,12 +211,12 @@ describe('HomePage', () => {
 			}
 			if (url.startsWith(endpoints.series)) {
 				return createRequestObject({
-					results: [createSeriesCompleteFixture()]
+					results: [createSeriesComplete()]
 				});
 			}
 			if (url.startsWith(endpoints.imgSeries)) {
 				return createRequestObject({
-					results: [createSeriesCompleteFixture()]
+					results: [createSeriesComplete()]
 				});
 			}
 
@@ -243,7 +243,7 @@ describe('HomePage', () => {
 		// mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		const urlFilter = 'v7/series/?type=1&filterbyname=test&publisher=1&purchased_at=desc';
-		const series = createSeriesCompleteFixture();
+		const series = createSeriesComplete();
 
 		spy.mockImplementation(async (url: string) => {
 			if (url === urlFilter) {
@@ -254,7 +254,7 @@ describe('HomePage', () => {
 			}
 			if (url.startsWith(endpoints.imgSeries)) {
 				return createRequestObject({
-					results: [createSeriesCompleteFixture()]
+					results: [createSeriesComplete()]
 				});
 			}
 

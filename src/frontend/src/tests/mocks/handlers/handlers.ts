@@ -1,17 +1,12 @@
 import { http, HttpResponse } from 'msw';
 import { endpoints } from '@/utils/endpoints';
-import {
-	createSeriesFixture,
-	createRequestObject,
-	createTypeFixture,
-	createPublisherFixture
-} from '@/tests/factories';
+import { createSeries, createRequestObject, createType, createPublisher } from '@/tests/factories';
 
-const seriesFixture = createSeriesFixture();
+const seriesFixture = createSeries();
 const seriesDataFixture = createRequestObject({
 	next: '/api/v0/series/?page=2',
 	results: [
-		createSeriesFixture({
+		createSeries({
 			image: 'fake-image'
 		})
 	]
@@ -43,9 +38,9 @@ export const restHandlers = [
 		}
 	}),
 	http.get(`${baseEndpoint}${endpoints.types}`, () => {
-		return HttpResponse.json([createTypeFixture()]);
+		return HttpResponse.json([createType()]);
 	}),
 	http.get(`${baseEndpoint}${endpoints.publishers}`, () => {
-		return HttpResponse.json([createPublisherFixture()]);
+		return HttpResponse.json([createPublisher()]);
 	})
 ];

@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 import { apiExpress } from '../utils/APIExpress';
 import { endpoints } from '../utils/endpoints';
-import { createSeriesFixture } from './factories';
+import { createSeries } from './factories';
 import type { Series } from '../@types/interfaces';
 
 vi.mock('../utils/csrf_token', () => ({
@@ -9,7 +9,7 @@ vi.mock('../utils/csrf_token', () => ({
 }));
 
 describe('APIExpress Tests', () => {
-	const seriesFixture = createSeriesFixture();
+	const seriesFixture = createSeries();
 	test('returns a series | get method', async () => {
 		const series = await apiExpress.get<Series>(`${endpoints.series}${seriesFixture.slug}`);
 		expect(series.name).toBe(seriesFixture.name);

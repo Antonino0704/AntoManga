@@ -6,7 +6,7 @@ import { useUserStore } from '@/stores/userStore';
 import Navbar from '@/components/Navbar.vue';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createPublisherFixture, createTypeFixture } from './factories';
+import { createPublisher, createType } from './factories';
 
 const pinia = createPinia();
 const store = useUserStore(pinia);
@@ -49,8 +49,8 @@ describe('Navbar', () => {
 		//mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		spy.mockImplementation(async (url: string) => {
-			const types = createTypeFixture();
-			const publishers = createPublisherFixture();
+			const types = createType();
+			const publishers = createPublisher();
 			if (url.startsWith(endpoints.types)) {
 				return [{ ...types }];
 			}
@@ -87,8 +87,8 @@ describe('Navbar', () => {
 		//mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		spy.mockImplementation(async (url: string) => {
-			const types = createTypeFixture();
-			const publishers = createPublisherFixture();
+			const types = createType();
+			const publishers = createPublisher();
 			if (url.startsWith(endpoints.types)) {
 				return [{ ...types }];
 			}
@@ -118,8 +118,8 @@ describe('Navbar', () => {
 		//mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		spy.mockImplementation(async (url: string) => {
-			const types = createTypeFixture();
-			const publishers = createPublisherFixture();
+			const types = createType();
+			const publishers = createPublisher();
 			if (url.startsWith(endpoints.types)) {
 				return [];
 			}
@@ -149,7 +149,7 @@ describe('Navbar', () => {
 		//mocks
 		const spy = vi.spyOn(apiExpress, 'get');
 		spy.mockImplementation(async (url: string) => {
-			const types = createTypeFixture();
+			const types = createType();
 			if (url.startsWith(endpoints.types)) {
 				return [{ ...types }];
 			}
@@ -178,8 +178,8 @@ describe('Navbar', () => {
 	test('tests when $route.query is defined and filterEvent', async () => {
 		//mocks
 		const spy = vi.spyOn(apiExpress, 'get');
-		const types = createTypeFixture();
-		const publishers = createPublisherFixture();
+		const types = createType();
+		const publishers = createPublisher();
 		spy.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.types)) {
 				return [{ ...types }];

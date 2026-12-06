@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { i18n } from '@/i18n/i18n';
 import { apiExpress } from '@/utils/APIExpress';
 import { endpoints } from '@/utils/endpoints';
-import { createPublisherFixture } from './factories';
+import { createPublisher } from './factories';
 import AddPublisher from '@/views/AddPublisher.vue';
 
 afterEach(() => {
@@ -145,7 +145,7 @@ describe('Add publisher tests', () => {
 
 		spyPost.mockImplementation(async (url: string) => {
 			if (url.startsWith(endpoints.publishers)) {
-				return createPublisherFixture();
+				return createPublisher();
 			}
 			throw new Error('this url is not allowed');
 		});
