@@ -13,7 +13,7 @@ django-two-factor-auth==1.18.1
 django-widget-tweaks==1.5.1
 djangorestframework==3.18.3
 mypy_extensions==1.1.0
-mysqlclient==2.3.0
+mysqlclient==2.3.2
 packaging==26.3
 pathspec==1.1.1
 phonenumbers==9.0.42
